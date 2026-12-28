@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeLock | Pay-per-charge phone locker</title>
+<meta name="description" content="ChargeLock: an ESP32 pay-per-charge phone locker. Team portfolio, project portfolio, live model and data. Air University Islamabad.">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#22c55e;--warn:#facc15}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  nav b{font-size:18px;margin-right:auto}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--text)}
+  nav a.cta{background:var(--accent);color:#052e16;padding:8px 14px;border-radius:8px;font-weight:600}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:8px 0}
+  h2{font-size:30px;margin:0 0 6px}
+  h3{margin:0 0 4px}
+  .eyebrow{color:var(--accent);font-weight:600;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+  .lead{font-size:20px;color:#cbd5e1;max-width:680px}
+  .muted{color:var(--muted)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--accent);color:#052e16}
+  .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .grid{display:grid;gap:16px;margin-top:22px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#052e16;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:#cbd5e1}
+  .avatar{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#052e16;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--accent);font-weight:600}
+  /* model */
+  .model{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;margin-top:22px}
+  @media(max-width:760px){.model{grid-template-columns:1fr}}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .steps button{flex:1;min-width:90px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0f172a;color:var(--text);cursor:pointer;font-weight:600}
+  .steps button.on{background:var(--accent);color:#052e16;border-color:var(--accent)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#64748b}
+  .dot.on{background:var(--accent)}
+  .big{font-size:44px;font-variant-numeric:tabular-nums;font-weight:700}
+  .bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+  .bar i{display:block;height:14px;border-radius:4px;background:var(--accent)}
+  footer{padding:36px 0;color:var(--muted);font-size:14px}
+  .note{border:1px dashed var(--warn);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>ChargeLock</b>
+  <a href="#project">Project</a><a href="#model">Model</a><a href="#data">Data</a><a href="#team">Team</a><a href="#payment">Payment</a>
+  <a class="cta" href="pay.html">Pay &amp; charge</a>
+</div></nav>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Air University, Islamabad · Mechatronics Engineering · CE-100 ICT · Fall 2026</div>
+    <h1>ChargeLock</h1>
+    <p class="lead">A pay-per-charge phone locker. Scan the QR code, pay online, and your phone charges inside a locked box. Only your own PIN opens it.</p>
+    <div class="btns">
+      <a class="btn" href="pay.html">Try the payment page</a>
+      <a class="btn alt" href="#model">See the live model</a>
+      <a class="btn alt" href="#team">Meet the team</a>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="eyebrow">Project portfolio</div>
+    <h2>What we built</h2>
+    <p class="lead">ChargeLock is built around an ESP32 that talks to this website over MQTT. It locks a servo latch when a paid session starts and shows the countdown on a small display.</p>
+
+    <div class="grid g5">
+      <div class="card"><div class="num">1</div><h3>Scan</h3><p class="muted">Scan the QR on the locker to open the website.</p></div>
+      <div class="card"><div class="num">2</div><h3>Pay</h3><p class="muted">Choose a package, pay the owner's wallet, enter the Transaction ID and a 4-digit PIN.</p></div>
+      <div class="card"><div class="num">3</div><h3>Confirm</h3><p class="muted">The owner approves it, or the payment SMS is matched automatically.</p></div>
+      <div class="card"><div class="num">4</div><h3>Charge</h3><p class="muted">Close the door. The servo locks and the display counts down.</p></div>
+      <div class="card"><div class="num">5</div><h3>Unlock</h3><p class="muted">The display says Charged. Enter your PIN on the website to open.</p></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Hardware</h3>
+        <table>
+          <tr><th>Part</th><th>Job</th><th>Pin</th></tr>
+          <tr><td>ESP32</td><td>Controller, Wi-Fi, MQTT</td><td>-</td></tr>
+          <tr><td>SG90 servo</td><td>Door latch</td><td>GPIO 18</td></tr>
+          <tr><td>16x2 I2C display</td><td>Charging, time left, Charged</td><td>GPIO 21 / 22</td></tr>
+          <tr><td>Door switch (normally closed)</td><td>Detects door closed</td><td>GPIO 27</td></tr>
+          <tr><td>LED</td><td>Lights when time is up</td><td>GPIO 2</td></tr>
+        </table>
+        <p class="muted" style="margin-bottom:0">The charging cable runs straight from the charger to the phone. There is no relay.</p>
+      </div>
+      <div class="card">
+        <h3>Software</h3>
+        <div class="tags">
+          <span class="tag">ESP32 firmware (Arduino C++)</span><span class="tag">MQTT (HiveMQ)</span>
+          <span class="tag">PubSubClient</span><span class="tag">ESP32Servo</span><span class="tag">LiquidCrystal I2C</span>
+          <span class="tag">HTML / JavaScript</span><span class="tag">mqtt.js</span><span class="tag">GitHub Pages</span>
+          <span class="tag">ntfy.sh</span><span class="tag">MacroDroid</span>
+        </div>
+        <p class="muted">The firmware is a four-state machine: FREE, PAID, CHARGING and DONE. Paid start commands need an admin secret. Unlocking needs the customer's own PIN, and five wrong tries pause it for one minute.</p>
+        <p class="muted" style="margin-bottom:0">Honest limits: "Charged" means the paid time is over (the ESP32 does not read battery level). The public MQTT broker is not private, so a production version needs a private broker and a merchant payment gateway.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <div class="eyebrow">Model of the project</div>
+    <h2>Interactive locker model</h2>
+    <p class="muted">Click a state to see what the locker, display and LED do. When the real locker is online, the model follows it live.</p>
+    <div class="model">
+      <div class="card">
+        <div class="steps" id="steps">
+          <button data-s="FREE" class="on">Free</button><button data-s="PAID">Paid</button><button data-s="CHARGING">Charging</button><button data-s="DONE">Done</button>
+        </div>
+        <svg viewBox="0 0 340 330" width="100%" role="img" aria-label="Diagram of the ChargeLock locker showing door, servo latch, display and LED">
+          <rect x="30" y="20" width="280" height="290" rx="14" fill="#0b1220" stroke="#475569" stroke-width="3"/>
+          <!-- display -->
+          <rect x="60" y="40" width="220" height="62" rx="6" fill="#14532d" stroke="#475569"/>
+          <text id="l1" x="72" y="68" font-family="monospace" font-size="19" fill="#bbf7d0">ChargeLock FREE</text>
+          <text id="l2" x="72" y="92" font-family="monospace" font-size="19" fill="#bbf7d0">Scan QR to pay</text>
+          <!-- LED -->
+          <circle id="led" cx="290" cy="122" r="9" fill="#334155" stroke="#64748b"/>
+          <text x="60" y="127" font-size="12" fill="#94a3b8">LED</text>
+          <circle id="ledOn" cx="290" cy="122" r="16" fill="#22c55e" opacity="0"/>
+          <!-- door -->
+          <g id="door">
+            <rect x="60" y="142" width="220" height="150" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="80" y="170" width="70" height="105" rx="8" fill="#0f172a" stroke="#475569"/>
+            <text x="115" y="228" text-anchor="middle" font-size="12" fill="#94a3b8">phone</text>
+            <path d="M150 220 q20 -2 40 0" stroke="#22c55e" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+            <rect x="190" y="206" width="30" height="28" rx="4" fill="#475569"/>
+            <text x="205" y="249" text-anchor="middle" font-size="11" fill="#94a3b8">charger</text>
+          </g>
+          <!-- latch -->
+          <rect x="262" y="150" width="14" height="44" rx="3" fill="#475569"/>
+          <rect id="bolt" x="236" y="167" width="40" height="10" rx="3" fill="#22c55e"/>
+          <text id="boltT" x="226" y="164" text-anchor="end" font-size="12" fill="#cbd5e1">servo: open</text>
+          <!-- door switch -->
+          <circle id="sw" cx="268" cy="272" r="6" fill="#94a3b8"/>
+          <text x="256" y="276" text-anchor="end" font-size="12" fill="#94a3b8">door switch</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3 id="mTitle">Free</h3>
+        <p id="mText" class="muted"></p>
+        <table>
+          <tr><th>Servo</th><td id="mServo"></td></tr>
+          <tr><th>Display</th><td id="mDisp"></td></tr>
+          <tr><th>LED</th><td id="mLed"></td></tr>
+          <tr><th>Next</th><td id="mNext"></td></tr>
+        </table>
+        <div style="margin-top:16px" class="live"><span class="dot" id="dot"></span><span id="liveTxt">Locker offline. Showing the demo model.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="eyebrow">Project data</div>
+    <h2>Live and test data</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Live locker status</h3>
+        <div class="big" id="dState">-</div>
+        <div class="muted" id="dMeta">Waiting for the locker...</div>
+        <div class="muted" style="margin-top:8px" id="dTime"></div>
+      </div>
+      <div class="card">
+        <h3>Packages and price per minute</h3>
+        <div id="pkgBars"></div>
+        <p class="muted" style="margin-bottom:0">Longer packages cost less per minute. Prices are demo values set in <code>pay.html</code>.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Test results</h3>
+      <table>
+        <tr><th>Test</th><th>Method</th><th>Result</th></tr>
+        <tr><td>Firmware logic: wrong secret, wrong PIN, wrong package refused; PAID with door open; lock on door close; countdown; DONE LED; 5 wrong PINs blocked; right PIN unlocks</td><td>Host simulation of the firmware, 21 checks</td><td class="ok">21 / 21 passed</td></tr>
+        <tr><td>Website: claim flow, receipt, PIN errors, PAID / CHARGING / DONE screens</td><td>Browser test with simulated MQTT</td><td class="ok">Passed</td></tr>
+        <tr><td>Auto confirmation: underpaid, wrong ID, reused ID, SMS before claim</td><td>Browser test with simulated SMS</td><td class="ok">Passed</td></tr>
+        <tr><td>Servo, display, real SMS format, long MQTT runs</td><td>Real hardware</td><td>See the report, Chapter 8</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="wrap">
+    <div class="eyebrow">Payment process</div>
+    <h2>How payment works</h2>
+    <p class="lead">Customers pay the owner's EasyPaisa or JazzCash wallet, then enter the Transaction ID on the website.</p>
+    <div class="grid g3">
+      <div class="card"><h3>1. Pay</h3><p class="muted">Pick a package and send the amount to the wallet shown on the payment page.</p></div>
+      <div class="card"><h3>2. Claim</h3><p class="muted">Enter the Transaction ID and a personal 4-digit PIN. The claim goes to the owner's admin page.</p></div>
+      <div class="card"><h3>3. Confirm</h3><p class="muted">The owner approves it, or the wallet SMS (forwarded to ntfy.sh) is matched by amount and ID. Each ID works once.</p></div>
+    </div>
+    <div class="btns"><a class="btn" href="pay.html">Open the payment page</a></div>
+    <div class="note">This is a prototype using a personal wallet, not a merchant payment gateway.</div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="eyebrow">Team portfolios</div>
+    <h2>The team</h2>
+    <p class="muted">Edit the <code>PEOPLE</code> list near the bottom of this file to change these cards.</p>
+    <div class="grid g2" id="people"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">ChargeLock · Department of Mechatronics Engineering, Faculty of Engineering, Air University, Islamabad · CE-100 ICT, Fall 2026</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js"></script>
+<script>
+// ---------- EDIT HERE: team portfolios ----------
+const PEOPLE = [
+  {name:"Syed Ali Imran", roll:"2600850", role:"Team Lead and Project Manager",
+   about:"Co-developer of ChargeLock: planning, coordination, website and documentation.",
+   skills:["ESP32","Arduino C++","MQTT","HTML / JavaScript","Circuit wiring"],
+   links:[{t:"GitHub", u:"#"},{t:"LinkedIn", u:"#"}]},
+  {name:"Muazah Sahar", roll:"2600811", role:"Technical, Integrator and Tester",
+   about:"Co-developer of ChargeLock: electronics, firmware integration and testing.",
+   skills:["ESP32","Sensors and actuators","Testing","Technical writing","Circuit wiring"],
+   links:[{t:"GitHub", u:"#"},{t:"LinkedIn", u:"#"}]},
+];
+// ---------- must match the ESP32 code and pay.html ----------
+const TOPIC = "chargelock-au-7f3k9q";
+const PACKAGES = [{min:1,price:5},{min:15,price:20},{min:30,price:35},{min:60,price:60}];
+
+document.getElementById("people").innerHTML = PEOPLE.map(p => `
+  <div class="card">
+    <div class="avatar">${p.name.split(" ").map(w=>w[0]).join("")}</div>
+    <h3>${p.name}</h3>
+    <div class="muted">Roll no. ${p.roll} · ${p.role}</div>
+    <p>${p.about}</p>
+    <div class="tags">${p.skills.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+    <p style="margin-bottom:0">${p.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join(" · ")}</p>
+  </div>`).join("");
+
+const maxPer = Math.max(...PACKAGES.map(p => p.price/p.min));
+document.getElementById("pkgBars").innerHTML = PACKAGES.map(p => {
+  const per = p.price/p.min;
+  return `<div class="bar"><span style="width:64px">${p.min} min</span><i style="width:${Math.max(6, per/maxPer*55)}%"></i><span>Rs ${per.toFixed(2)}/min (Rs ${p.price})</span></div>`;
+}).join("");
+
+// ---------- model ----------
+const MODEL = {
+  FREE:{title:"Free", l1:"ChargeLock FREE", l2:"Scan QR to pay", servo:"Open (0°)", led:"Off", door:false, next:"A customer pays on the website.",
+        text:"The locker is empty and waiting. The door is unlocked and the display invites a scan."},
+  PAID:{title:"Paid", l1:"Payment received", l2:"Close the door", servo:"Open (0°)", led:"Off", door:false, next:"Door closes, then the servo locks.",
+        text:"Payment is confirmed. The customer puts the phone in and plugs in the charger. The locker waits for the door switch."},
+  CHARGING:{title:"Charging", l1:"Charging...", l2:"Time left 14:59", servo:"Locked (90°)", led:"Off", door:true, next:"Time runs out.",
+        text:"The servo locks and the display counts down. Only the customer's PIN can open the locker early."},
+  DONE:{title:"Done", l1:"Charged!", l2:"Enter your PIN", servo:"Locked (90°)", led:"On (green)", door:true, next:"Customer enters PIN on the website, then the locker returns to Free.",
+        text:"The paid time is over. The green LED lights and the display asks for the PIN."}
+};
+let timeLeft = null;
+function showModel(s, secs, doorClosed){
+  const m = MODEL[s]; if(!m) return;
+  document.querySelectorAll("#steps button").forEach(b=>b.classList.toggle("on", b.dataset.s===s));
+  const l2 = (s==="CHARGING" && secs!=null) ? "Time left " + String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0") : m.l2;
+  document.getElementById("l1").textContent = m.l1;
+  document.getElementById("l2").textContent = l2;
+  document.getElementById("mTitle").textContent = m.title;
+  document.getElementById("mText").textContent = m.text;
+  document.getElementById("mServo").textContent = m.servo;
+  document.getElementById("mDisp").textContent = m.l1 + " / " + l2;
+  document.getElementById("mLed").textContent = m.led;
+  document.getElementById("mNext").textContent = m.next;
+  const locked = s==="CHARGING"||s==="DONE";
+  document.getElementById("bolt").setAttribute("x", locked ? 214 : 262-14-12);
+  document.getElementById("bolt").setAttribute("width", locked ? 62 : 14);
+  document.getElementById("boltT").textContent = locked ? "servo: locked" : "servo: open";
+  document.getElementById("led").setAttribute("fill", s==="DONE" ? "#22c55e" : "#334155");
+  document.getElementById("ledOn").setAttribute("opacity", s==="DONE" ? ".35" : "0");
+  const closed = doorClosed==null ? m.door : doorClosed;
+  document.getElementById("sw").setAttribute("fill", closed ? "#22c55e" : "#f59e0b");
+}
+document.getElementById("steps").onclick = e => { if(e.target.dataset.s && !liveOn) showModel(e.target.dataset.s); };
+showModel("FREE");
+
+// ---------- live status ----------
+let liveOn = false, last = null, lastAt = 0;
+function renderData(){
+  if(!last){ return; }
+  const [state, owner, secs, door] = last.split(",");
+  if(state==="OFFLINE"){
+    liveOn=false; document.getElementById("dot").classList.remove("on");
+    document.getElementById("liveTxt").textContent="Locker offline. Showing the demo model.";
+    document.getElementById("dState").textContent="Offline"; document.getElementById("dMeta").textContent="The ESP32 is not connected.";
+    document.getElementById("dTime").textContent=""; return;
+  }
+  liveOn=true; document.getElementById("dot").classList.add("on");
+  document.getElementById("liveTxt").textContent="Live: following the real locker.";
+  let left = parseInt(secs)||0;
+  if(state==="CHARGING") left = Math.max(0, left - Math.floor((Date.now()-lastAt)/1000));
+  document.getElementById("dState").textContent=state;
+  document.getElementById("dMeta").textContent="Door: "+(door==="1"?"closed":"open");
+  document.getElementById("dTime").textContent = state==="CHARGING" ? "Time left: "+Math.floor(left/60)+" min "+(left%60)+" s" : "";
+  showModel(state, left, door==="1");
+}
+try{
+  const c = mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
+  c.on("connect", () => c.subscribe(TOPIC+"/status"));
+  c.on("message", (t,m) => { last = m.toString(); lastAt = Date.now(); renderData(); });
+  setInterval(renderData, 1000);
+}catch(e){}
+</script>
+</body>
+</html>
